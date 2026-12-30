@@ -1080,7 +1080,7 @@ table.cols td:last-child{text-align:right}
 <div class="lgo"><div><b>Muse Controle de Acesso</b><small>Primeiro acesso</small></div></div>
 <h2>Banco de dados</h2>
 <p class="lsub">Cole abaixo as informações do banco de dados (Firebase) para iniciar o sistema com um banco novo. É o bloco que o Firebase mostra ao criar o aplicativo Web, começando com <b>const firebaseConfig = {</b>.</p>
-<textarea id="banco-txt" rows="9" style="width:100%;font-family:monospace;font-size:13px" placeholder="Cole aqui o bloco do Firebase (const firebaseConfig = { ... })"></textarea>
+<textarea id="banco-txt" rows="9" autocapitalize="none" autocorrect="off" spellcheck="false" style="width:100%;font-family:monospace;font-size:13px" placeholder="Cole aqui o bloco do Firebase (const firebaseConfig = { ... })"></textarea>
 <div class="lerro" id="banco-erro" role="alert"></div>
 <button type="button" class="b" onclick="bancoSalvar()">Salvar e iniciar o sistema</button>
 <p class="loff">As informações ficam salvas neste aparelho. Depois de salvar, o sistema abre para criar a conta do administrador.</p>
@@ -1110,7 +1110,7 @@ table.cols td:last-child{text-align:right}
 </div></div>
 <script>
 /* Versão do sistema: incrementar a cada entrega (correção +0.0.1, função nova +0.1.0) e informar a versão nova no resumo. */
-var PJ_VERSAO="1.0.0";
+var PJ_VERSAO="1.0.1";
 /* ===== Tema dia/noite: claro (dia) / escuro (noite) / automático (segue o celular).
    Preferência em chave própria (muse_tema_v1): não apaga nem altera dados, login ou turno do porteiro. ===== */
 function temaPref(){try{var p=localStorage.getItem("muse_tema_v1");return(p=="light"||p=="dark")?p:"auto"}catch(e){return"auto"}}
@@ -2135,7 +2135,7 @@ function foc(){var l=L();fgo("Registrar ocorrência",'<div class="g g2"><div><la
 /* ===== Primeira letra maiúscula em cada palavra ===== */
 function cap(s,soft){if(!soft)s=s.toLowerCase();s=s.replace(/(^|[^\p{L}\p{N}'’])(\p{L})/gu,function(m,a,b){return a+b.toUpperCase()});if(!soft)s=s.replace(/(\s)(De|Da|Do|Das|Dos)(?=\s|$)/g,function(m,a,b){return a+b.toLowerCase()});return s}
 function capOk(t){if(!t||!t.matches||!t.matches('input:not([type]),input[type=text],textarea'))return false;var id=t.id,T=DG.title;
-if(/^(dpusr|dpsenha|svtoken|svhost|lg-email|lg-senha|lg-email2|lg-senha2|usl|uss|ull|uls|use)$/.test(id))return false;
+if(/^(dpusr|dpsenha|svtoken|svhost|lg-email|lg-senha|lg-email2|lg-senha2|usl|uss|ull|uls|use|banco-txt)$/.test(id))return false;
 var ac=(t.getAttribute&&t.getAttribute("autocapitalize")||"").toLowerCase();if(ac=="none"||ac=="off")return false;
 if(/^(erf|yrf|etpi|etri|etti|ytpi|ytri|ytti|ooci|enq|rq)$/.test(id))return false;
 if(id=="vgpl"||/^mv\d+pl$/.test(id))return false;
