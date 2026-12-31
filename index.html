@@ -14,7 +14,7 @@ var m=document.getElementById("mtc");if(m)m.setAttribute("content",escuro?"#071b
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PJ Morador">
+<meta name="apple-mobile-web-app-title" content="Muse Acesso">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="Controle de acesso para condomínios e empresas: portaria, monitoramento, moradores, encomendas, ocorrências e histórico.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpolygon points='24,2.5 43.5,13.5 43.5,34.5 24,45.5 4.5,34.5 4.5,13.5' fill='%230b2a5b' stroke='%2322d3ee' stroke-width='2.4'/%3E%3Ctext x='24' y='30' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%23f59e0b'%3EPJ%3C/text%3E%3C/svg%3E">
@@ -1109,6 +1109,23 @@ button:not(.modcard):focus-visible{outline-color:rgba(34,115,74,.7)!important}
 .sw input:checked+i{background:#22734a;border-color:#185c39}
 .sw input:checked+i::after{left:26px}
 .sw input:focus-visible+i{outline:3px solid rgba(34,115,74,.6);outline-offset:2px}
+
+/* v1.4.1 (Paulo, 2026-12-30): modo escuro — botões do menu lateral seguiam o azul
+   antigo com escrita ruim; agora marrom claro/verde igual ao resto, nos dois temas. */
+#drwb button:not(.modcard),#drwb>button:not(.on),#drwb .thseg button:not(.on),#drwb .pfsw button:not(.on),#drwb .drwp .b{background:linear-gradient(180deg,#f0e0cc,#e2cbae)!important;color:#4a3421!important;border:1px solid #b99b7a!important;box-shadow:0 1px 2px rgba(74,52,33,.25),inset 0 1px 0 rgba(255,255,255,.55)!important;text-shadow:none!important}
+#drwb button:not(.modcard):hover{background:linear-gradient(180deg,#e9d6bc,#d8bd99)!important;border-color:#a5855f!important}
+#drwb button.on,#drwb .thseg button.on{background:linear-gradient(180deg,#d8bd99,#c9a87c)!important;color:#4a3421!important;border-color:#a5855f!important;box-shadow:inset 0 -3px 0 #22734a,inset 0 2px 5px rgba(74,52,33,.3)!important;font-weight:800}
+#drwb .pfsw button.on{background:linear-gradient(180deg,#35915e,#22734a)!important;color:#fff!important;border-color:#185c39!important;box-shadow:0 1px 2px rgba(24,92,57,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
+:root[data-theme="dark"] button:not(.modcard){color:#3d2a18!important}
+:root[data-theme="dark"] #drwb button:not(.modcard){color:#3d2a18!important}
+:root[data-theme="dark"] #drwb .pfsw button.on{color:#fff!important}
+
+/* v1.4.1 (Paulo, 2026-12-30): passar o mouse no card levanta com sombra 3D
+   na cor do próprio card, até selecionar. */
+.modcard{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.modcard:hover,.modcard:focus-visible{transform:translateY(-5px) scale(1.015);filter:brightness(1.08);box-shadow:0 9px 0 rgba(0,0,0,.28),0 26px 34px -12px var(--mc2),0 34px 44px -20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45);z-index:2}
+.modcard:active{transform:translateY(2px) scale(.995);box-shadow:0 2px 0 rgba(0,0,0,.28),0 10px 16px -10px var(--mc2)}
+@media(prefers-reduced-motion:reduce){.modcard{transition:none}.modcard:hover{transform:none}}
 </style></head><body>
 <header id="hd"><button id="hm" type="button" aria-label="Abrir menu" aria-haspopup="true" aria-expanded="false" aria-controls="drw" onclick="drwt()">☰</button><img class="lg" data-pjlogo="hex" alt="Logo PJ Tecnologia e Sistemas"><div class="ht"><b>Muse Controle de Acesso</b><small>Tecnologia e Sistemas<span id="csync" class="syncpill local" onclick="cloudRefresh(1)" title="Toque para atualizar agora"><span class="sd"></span><span class="stx">Local</span><span class="sric" aria-hidden="true">↻</span></span></small></div><button id="bfb" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bl" aria-label="Buscar por nome, documento, placa ou unidade" onclick="bft()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Buscar</button></header>
 <nav id="nv" aria-label="Acesso rápido"></nav><div id="calert" role="alert"></div><div id="drw2" onclick="drwc()"></div><aside id="drw" aria-label="Menu" aria-hidden="true"><div class="drwh"><img class="drwmini" data-pjlogo="hex" alt="PJ Tecnologia e Sistemas — Inovação que conecta. Tecnologia que transforma."><button id="drwx" type="button" aria-label="Fechar menu" onclick="drwc()">✕</button></div><div id="drwb"></div></aside><main id="mn"></main><div id="t" role="status" aria-live="polite"></div><div id="dv2" onclick="dgb()"></div><div id="dg" role="dialog" aria-modal="true" aria-hidden="true"></div>
@@ -1153,7 +1170,7 @@ button:not(.modcard):focus-visible{outline-color:rgba(34,115,74,.7)!important}
 </div></div>
 <script>
 /* Versão do sistema: incrementar a cada entrega (correção +0.0.1, função nova +0.1.0) e informar a versão nova no resumo. */
-var PJ_VERSAO="1.4.0";
+var PJ_VERSAO="1.4.1";
 /* ===== Tema dia/noite: claro (dia) / escuro (noite) / automático (segue o celular).
    Preferência em chave própria (muse_tema_v1): não apaga nem altera dados, login ou turno do porteiro. ===== */
 function temaPref(){try{var p=localStorage.getItem("muse_tema_v1");return(p=="light"||p=="dark")?p:"auto"}catch(e){return"auto"}}
