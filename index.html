@@ -1089,6 +1089,15 @@ button:not(.modcard):focus-visible{outline-color:rgba(34,115,74,.7)!important}
 
 /* v1.2.0: + ao lado de Empresa no Registrar entrada, alinhado ao campo */
 #pgb .prw{align-items:center}#pgb .prw .b.pl{flex:0 0 52px;width:52px;height:52px;align-self:center}
+
+/* v1.2.1 (Paulo, 2026-12-30): cores dos botões de exportação — PDF vermelho,
+   Excel verde, Copiar CSV azul, Limpar filtros cinza. */
+.exr button.b.r{background:linear-gradient(180deg,#cf4436,#a93226)!important;color:#fff!important;border-color:#7e241a!important;box-shadow:0 1px 2px rgba(126,36,26,.4),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.exr button.b.r:hover{background:linear-gradient(180deg,#bc3a2d,#962c20)!important;border-color:#6d1f16!important}
+.exr button[onclick*="csv"]{background:linear-gradient(180deg,#3a6fc4,#2a559e)!important;color:#fff!important;border-color:#1e4179!important;box-shadow:0 1px 2px rgba(30,65,121,.4),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.exr button[onclick*="csv"]:hover{background:linear-gradient(180deg,#3263b0,#244a89)!important;border-color:#193664!important}
+.exr button.b.o{background:linear-gradient(180deg,#7d8794,#626c79)!important;color:#fff!important;border-color:#4b535e!important;box-shadow:0 1px 2px rgba(75,83,94,.4),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.exr button.b.o:hover{background:linear-gradient(180deg,#6f7885,#565f6b)!important;border-color:#40474f!important}
 </style></head><body>
 <header id="hd"><button id="hm" type="button" aria-label="Abrir menu" aria-haspopup="true" aria-expanded="false" aria-controls="drw" onclick="drwt()">☰</button><img class="lg" data-pjlogo="hex" alt="Logo PJ Tecnologia e Sistemas"><div class="ht"><b>Muse Controle de Acesso</b><small>Tecnologia e Sistemas<span id="csync" class="syncpill local" onclick="cloudRefresh(1)" title="Toque para atualizar agora"><span class="sd"></span><span class="stx">Local</span><span class="sric" aria-hidden="true">↻</span></span></small></div><button id="bfb" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bl" aria-label="Buscar por nome, documento, placa ou unidade" onclick="bft()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Buscar</button></header>
 <nav id="nv" aria-label="Acesso rápido"></nav><div id="calert" role="alert"></div><div id="drw2" onclick="drwc()"></div><aside id="drw" aria-label="Menu" aria-hidden="true"><div class="drwh"><img class="drwmini" data-pjlogo="hex" alt="PJ Tecnologia e Sistemas — Inovação que conecta. Tecnologia que transforma."><button id="drwx" type="button" aria-label="Fechar menu" onclick="drwc()">✕</button></div><div id="drwb"></div></aside><main id="mn"></main><div id="t" role="status" aria-live="polite"></div><div id="dv2" onclick="dgb()"></div><div id="dg" role="dialog" aria-modal="true" aria-hidden="true"></div>
@@ -1133,7 +1142,7 @@ button:not(.modcard):focus-visible{outline-color:rgba(34,115,74,.7)!important}
 </div></div>
 <script>
 /* Versão do sistema: incrementar a cada entrega (correção +0.0.1, função nova +0.1.0) e informar a versão nova no resumo. */
-var PJ_VERSAO="1.2.0";
+var PJ_VERSAO="1.2.1";
 /* ===== Tema dia/noite: claro (dia) / escuro (noite) / automático (segue o celular).
    Preferência em chave própria (muse_tema_v1): não apaga nem altera dados, login ou turno do porteiro. ===== */
 function temaPref(){try{var p=localStorage.getItem("muse_tema_v1");return(p=="light"||p=="dark")?p:"auto"}catch(e){return"auto"}}
