@@ -15,7 +15,7 @@ var m=document.getElementById("mtc");if(m)m.setAttribute("content",escuro?"#071b
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Muse Acesso">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon.svg">
 <meta name="description" content="Controle de acesso para condomínios e empresas: portaria, monitoramento, moradores, encomendas, ocorrências e histórico.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpolygon points='24,2.5 43.5,13.5 43.5,34.5 24,45.5 4.5,34.5 4.5,13.5' fill='%230b2a5b' stroke='%2322d3ee' stroke-width='2.4'/%3E%3Ctext x='24' y='30' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%23f59e0b'%3EPJ%3C/text%3E%3C/svg%3E">
 <style>
@@ -1201,7 +1201,7 @@ td.wr{white-space:normal!important}
 </div></div>
 <script>
 /* Versão do sistema: incrementar a cada entrega (correção +0.0.1, função nova +0.1.0) e informar a versão nova no resumo. */
-var APP_VERSAO="1.6.1";
+var APP_VERSAO="1.6.2";
 /* ===== Tema dia/noite: claro (dia) / escuro (noite) / automático (segue o celular).
    Preferência em chave própria (muse_tema_v1): não apaga nem altera dados, login ou turno do porteiro. ===== */
 function temaPref(){try{var p=localStorage.getItem("muse_tema_v1");return(p=="light"||p=="dark")?p:"auto"}catch(e){return"auto"}}
@@ -1874,7 +1874,7 @@ mbox({t:"in",title:"📱 Instalar o aplicativo",msg:ios?"No iPhone: toque em Com
 function pwaCard(){if(!isAdmin())return "";
 return '<div class="c"><h3>📱 Aplicativo do morador (PWA)</h3>'
 +'<p class="lg">O morador instala pelo <b>mesmo endereço</b> do sistema (GitHub Pages) e entra com login simples criado em <b>Menu ☰ → Usuários → Novo usuário → Perfil: Morador</b>, vinculado à unidade. Ele vê só os módulos dele na aba lateral ☰ — <b>Minha unidade, Encomendas, Liberação de visitas (pré-cadastro que cai em Pré-autorizações da portaria), Reservas e Recados</b> — sempre da unidade dele.</p>'
-+'<p class="lg"><b>Para instalar funcionar</b>, envie para a mesma pasta do <b>index.html</b> no GitHub também: <b>manifest.webmanifest</b>, <b>sw.js</b>, <b>icon-192.png</b> e <b>icon-512.png</b> (vão no ZIP desta versão). E <b>republique as regras do Firestore</b> do arquivo <b>REGRAS-FIRESTORE-PWA-MORADOR.txt</b> do ZIP — sem isso o Firebase nega criar o perfil Morador, ele não lê a unidade dele e o pré-cadastro de visita dele é recusado (v1.30.0 exige republicar as regras).</p>'
++'<p class="lg"><b>Para instalar funcionar</b>, envie para a mesma pasta do <b>index.html</b> no GitHub também: <b>manifest.webmanifest</b>, <b>sw.js</b>, <b>icon.svg</b> e <b>icon.svg</b> (vão no ZIP desta versão). E <b>republique as regras do Firestore</b> do arquivo <b>REGRAS-FIRESTORE-PWA-MORADOR.txt</b> do ZIP — sem isso o Firebase nega criar o perfil Morador, ele não lê a unidade dele e o pré-cadastro de visita dele é recusado (v1.30.0 exige republicar as regras).</p>'
 +'<p class="lg"><b>Notificações (encomendas, reservas, recados e visitas):</b> com o aplicativo aberto ou em segundo plano, o aviso aparece na hora. Com o aplicativo totalmente fechado, o aviso chega pelo <b>servidor de push</b> (Cloud Functions no Firebase, plano Blaze — no fluxo normal, custo zero). Cole abaixo a chave <b>pública</b> VAPID do pacote push-firebase (a privada nunca fica neste arquivo) e o aparelho do morador assina automaticamente ao ativar as notificações.</p>'
 +'<label>Chave pública VAPID (opcional, só para Web Push)</label><input id="pwa-vapid" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Cole a chave pública VAPID" value="'+esc(db.cfg.pushVapid||"")+'">'
 +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="b s" onclick="pwaVapidSalvar()">Salvar chave pública</button><button type="button" class="b s o" onclick="pwaInstalar()">📱 Instalar neste aparelho</button></div></div>'}
@@ -1922,9 +1922,9 @@ function moradorMarcarVistas(){var o=moradorNotifInit();moradorNotifs().forEach(
 function moradorNaoVistas(){return moradorNotifNaoVistas().filter(function(n){return n.mod=="encomendas"})}
 function moradorNotificar(n){var titulo=n.ic+" "+n.tit,corpo=n.sub+" — toque para ver.";
 try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch(x){}
-var mostrar=function(){try{new Notification(titulo,{body:corpo,icon:"icon-192.png",tag:n.key,image:n.foto||undefined})}catch(x){}};
+var mostrar=function(){try{new Notification(titulo,{body:corpo,icon:"icon.svg",tag:n.key,image:n.foto||undefined})}catch(x){}};
 if(!("Notification" in window)||Notification.permission!="granted")return;
-pwaRegistrarSW().then(function(r){if(r&&r.showNotification)return r.showNotification(titulo,{body:corpo,icon:"icon-192.png",badge:"icon-192.png",tag:n.key,image:n.foto||undefined,data:{url:location.href}});mostrar()}).catch(mostrar)}
+pwaRegistrarSW().then(function(r){if(r&&r.showNotification)return r.showNotification(titulo,{body:corpo,icon:"icon.svg",badge:"icon.svg",tag:n.key,image:n.foto||undefined,data:{url:location.href}});mostrar()}).catch(mostrar)}
 function moradorCheckNotifs(){if(!isMorador())return;var o=moradorNotifInit(),novas=moradorNotifs().filter(function(n){return o.avisadas.indexOf(n.key)<0});
 if(!novas.length)return;novas.forEach(function(n){o.avisadas.push(n.key);moradorNotificar(n)});moradorNotifSalvar(o);
 toast("🔔 "+novas.length+" notificação(ões) nova(s) para a sua unidade","ok");if(!busy())render()}
