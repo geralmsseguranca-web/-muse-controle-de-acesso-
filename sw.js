@@ -1,8 +1,8 @@
-/* Muse Controle de Acesso — service worker do PWA (v1.6.2).
+/* Muse Controle de Acesso — service worker do PWA (v1.6.3).
    Rede primeiro (o sistema é ao vivo); cache só como reserva offline da tela.
    Push: quando um servidor de push (VAPID) enviar, mostra a notificação mesmo
    com o aplicativo fechado. A chave privada nunca fica no cliente. */
-var CACHE = "muse-controle-v1.6.2";
+var CACHE = "muse-controle-v1.6.3";
 var ESSENCIAIS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ESSENCIAIS); }).then(function () { return self.skipWaiting(); }).catch(function () { return self.skipWaiting(); }));
