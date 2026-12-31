@@ -471,6 +471,8 @@ body.porteiro-celular #mn{max-width:640px}
 body.porteiro-celular table{display:block;overflow-x:auto}
 body.porteiro-celular #bfb{min-width:0}
 body.porteiro-celular nav{overflow-x:auto;white-space:nowrap}
+body.porteiro-celular .enc-foto-big{max-height:34dvh!important;width:100%;object-fit:cover;border-radius:12px}
+body.porteiro-celular .enc-acoes{position:sticky;bottom:0;background:var(--card);padding:8px 0}
 
 /* v1.42.2: balão de detalhe do morador centralizado e dentro da tela no
    celular (o zoom de compensação do modo computador esticava o balão e
@@ -1207,7 +1209,7 @@ td.wr{white-space:normal!important}
 </div></div>
 <script>
 /* Versão do sistema: incrementar a cada entrega (correção +0.0.1, função nova +0.1.0) e informar a versão nova no resumo. */
-var APP_VERSAO="1.7.0";
+var APP_VERSAO="1.7.1";
 /* ===== Tema dia/noite: claro (dia) / escuro (noite) / automático (segue o celular).
    Preferência em chave própria (muse_tema_v1): não apaga nem altera dados, login ou turno do porteiro. ===== */
 function temaPref(){try{var p=localStorage.getItem("muse_tema_v1");return(p=="light"||p=="dark")?p:"auto"}catch(e){return"auto"}}
@@ -2625,14 +2627,14 @@ function ehay(e){return bn([e.tp,e.tr,e.tt,e.rf,e.ob,e.lg,e.ps,e.md,e.docRet,e.o
 function emat(e,q){var k=bn(q).split(/\s+/).filter(Boolean),h=ehay(e);return k.every(function(w){return h.indexOf(w)>-1})}
 function ecel(e){return (e.tp?'<span class="tag">'+esc(e.tp)+'</span> '+esc(e.tr||"")+(e.tt?' · '+esc(e.tt):"")+(e.rf?'<br><span class="m">Rastreio: '+esc(e.rf)+'</span>':"")+(e.lg?'<br><span class="m">📍 Guardado em: '+esc(e.lg)+'</span>':"")+((e.ps||e.md)?'<br><span class="m">'+esc([e.ps?e.ps+" kg":"",e.md].filter(Boolean).join(" · "))+'</span>':"")+(e.ob?'<br><span class="m">'+esc(e.ob)+'</span>':""):esc(e.d||""))+assHtml(e.ass,"recebida")+assHtml(e.assEd,"editada")}
 function eret(e){if(e.ret)return esc(e.por||"—")+(e.docRet?'<br><span class="m">Doc.: '+esc(e.docRet)+'</span>':"")+(e.pu?'<br><span class="m">'+esc(e.pu)+'</span>':"")+'<br><span class="m">'+fmt(e.ret)+'</span>'+(e.obRet?'<br><span class="m">'+esc(e.obRet)+'</span>':"");var dias=Math.floor((Date.now()-(e.t||Date.now()))/864e5);return '<span class="tag v">Pendente</span>'+(dias>=3?'<br><span class="tag v">⏰ '+dias+' dias na portaria</span>':"")}
-function encCard(id){var e=db.en.filter(function(y){return y.id==id})[0];if(!e)return;var rw=function(a,b){return b?'<div class="rw2"><span>'+a+'</span><b>'+b+'</b></div>':""};
+function encCard(id){var e=db.en.filter(function(y){return y.id==id})[0];if(!e)return;var rw=function(a,b){b=String(b==null?"":b).trim();return b?'<div class="rw2"><span>'+a+'</span><b>'+b+'</b></div>':""};
 var h=encFotoHtml(e)+'<div class="bxinfo">'
 +rw(L().u,esc(un(e.un)))+rw("Destinatário",esc(enDestNome(e)||"—"))+rw("Descrição",esc(e.tp||e.d||"—"))
 +(e.tr?rw("Origem",esc(e.tr)):"")+(e.tt?rw("Transporte",esc(e.tt)):"")+(e.rf?rw("Código de rastreio",esc(e.rf)):"")+(e.lg?rw("📍 Local guardado",esc(e.lg)):"")+(e.ps?rw("Peso",esc(e.ps+" kg")):"")+(e.md?rw("Medidas",esc(e.md)):"")+(e.ob?rw("Observações do recebimento",esc(e.ob)):"")
 +rw("Chegada",fmt(e.t))+rw("🧑‍✈️ Porteiro (recebimento)",esc(porNome(e.ass)))+rw("✍️ Assinatura do recebimento",esc(assTxt(e.ass)||"—"))
 +(e.ret?rw("Retirada",fmt(e.ret))+rw("Retirado por",esc(e.por||"—")+(e.pu?" · "+esc(e.pu):""))+(e.docRet?rw("RG/CPF de quem retirou",esc(e.docRet)):"")+(e.obRet?rw("Observações da entrega",esc(e.obRet)):"")+rw("🧑‍✈️ Porteiro (entrega)",esc(porNome(e.assRet)))+rw("✍️ Assinatura da entrega",esc(assTxt(e.assRet)||"—")):rw("Situação","🟡 Pendente de retirada"))
 +(e.assEd?rw("✍️ Editada",esc(assTxt(e.assEd))):"")+'</div>'
-+'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="b" onclick="edEn(\''+e.id+'\')">✏️ Editar</button>'+(!e.ret?'<button type="button" class="b g" onclick="ret(\''+e.id+'\')">Entregar</button>':"")+'</div>';
++'<div class="enc-acoes" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="b" onclick="edEn(\''+e.id+'\')">✏️ Editar</button>'+(!e.ret?'<button type="button" class="b g" onclick="ret(\''+e.id+'\')">Entregar</button>':"")+'</div>';
 mbox({t:"in",title:"📦 Detalhes da encomenda",html:h,ok:"Fechar",cancel:false})}
 function ehtb(r,ed){return tbl(["Chegada",L().u,"Destinatário","Descrição","Situação",""],r.map(function(e){return "<tr class='rowtap' role='button' tabindex='0' title='Toque para ver os detalhes' onclick=\"encCard('"+e.id+"')\" onkeydown=\"if(event.key=='Enter'||event.key==' '){event.preventDefault();encCard('"+e.id+"')}\"><td class='dt'>"+fmt2(e.t).replace("<br>"," ")+"</td><td>"+esc(un(e.un))+"</td><td class='wr'><b>"+esc(enDestNome(e)||"—")+"</b></td><td class='wr'>"+(encFoto(e)?"<img class='enc-row-foto' src='"+encFoto(e)+"' alt='Foto da encomenda'>":"")+esc(e.tp||e.d||"—")+(e.lg?"<br><span class='m'>📍 "+esc(e.lg)+"</span>":"")+(e.rf?"<br><span class='m'>"+esc(e.rf)+"</span>":"")+"</td><td>"+(e.ret?"<span class='tag ok'>Retirada</span>":"<span class='tag v'>Pendente</span>"+(Math.floor((Date.now()-(e.t||Date.now()))/864e5)>=3?"<br><span class='tag v'>⏰ "+Math.floor((Date.now()-(e.t||Date.now()))/864e5)+" dias</span>":""))+"</td><td class='tapcue' style='font-size:18px'>›</td></tr>"}),"Sem encomendas.","cols",[20,9,27,21,18,5],0)}
 function efv(i){var e=$(i);return e?e.value:""}
