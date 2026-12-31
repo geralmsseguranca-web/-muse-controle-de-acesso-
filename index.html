@@ -1153,7 +1153,7 @@ button:not(.modcard):focus-visible{outline-color:rgba(34,115,74,.7)!important}
 </div></div>
 <script>
 /* Versão do sistema: incrementar a cada entrega (correção +0.0.1, função nova +0.1.0) e informar a versão nova no resumo. */
-var PJ_VERSAO="1.3.0";
+var PJ_VERSAO="1.4.0";
 /* ===== Tema dia/noite: claro (dia) / escuro (noite) / automático (segue o celular).
    Preferência em chave própria (muse_tema_v1): não apaga nem altera dados, login ou turno do porteiro. ===== */
 function temaPref(){try{var p=localStorage.getItem("muse_tema_v1");return(p=="light"||p=="dark")?p:"auto"}catch(e){return"auto"}}
@@ -2889,7 +2889,7 @@ mbox({t:"in",title:"🗓️ Detalhes da pré-autorização",html:b,ok:"Fechar",c
 function rcrCard(id){var x=(db.rcr||[]).filter(function(y){return y.id==id})[0];if(!x)return;var exp=x.exp&&x.exp<hojeISO();
 var b='<div class="bxinfo"><div style="display:flex;gap:10px;align-items:center">'+avatar(x.nome,x.foto||fotoDe(x.nome,x.doc),44)+'<div><b style="font-size:17px">'+esc(x.nome)+'</b><br>'+catTag(x.tipo||"Visitante")+' <span class="tag rcr">🔁 Recorrente</span></div></div>'
 +evRw("Documento",esc(mask(x.doc)||"—"))+evRw("Destino",esc(un(x.un)))+evRw("Autorizado por",esc(mo(x.mo)))+evRw("Dias",esc(rcrDiasTxt(x)))+evRw("Horário",(x.ini||x.fim)?esc(x.ini||"00:00")+"–"+esc(x.fim||"23:59"):"livre")+evRw("Validade",exp?"⛔ Expirado em "+dBR(x.exp):"🟢 Válido até "+dBR(x.exp))+(x.obs?evRw("Observação",esc(x.obs)):"")+(x.facialId?evRw("ID no facial",esc(x.facialId)):"")+evRw("✍️ Assinatura",esc(assTxt(assUlt(x))||"—"))+(x.assEd?evRw("✍️ Editado",esc(assTxt(x.assEd))):"")+'</div>';
-b+=detBtns((exp?"":'<button type="button" class="b g" onclick="darEntradaRcr(\''+x.id+'\')">Dar entrada</button>')+'<button type="button" class="b o" onclick="facialSyncPessoa(\'rcr\',\''+x.id+'\')">🙂 Facial</button><button type="button" class="b" onclick="frcr(\''+x.id+'\')">✏️ Editar</button><button type="button" class="b r" onclick="del(\'rcr\',\''+x.id+'\')">Excluir</button>');
+b+=detBtns((exp?"":'<button type="button" class="b g" onclick="darEntradaRcr(\''+x.id+'\')">Dar entrada</button>'));
 mbox({t:"in",title:"🔁 Detalhes do recorrente",html:b,ok:"Fechar",cancel:false})}
 function chvCard(id){var k=(db.chv||[]).filter(function(y){return y.id==id})[0];if(!k)return;
 var b='<div class="bxinfo">'+evRw("Chave","🔑 "+esc(k.nome))+evRw("Destino",esc(k.dep?un(k.dep):"—"))+(k.resp?evRw("Responsável",esc(mo(k.resp))):"")+evRw("Situação",k.com?"🟡 Emprestada com "+esc(mo(k.com))+" desde "+fmt(k.desde):"🟢 Disponível")+evRw("✍️ Assinatura",esc(assTxt(assUlt(k))||"—"))+(k.assRet&&k.com?evRw("✍️ Liberada",esc(assTxt(k.assRet))):"")+(k.assDev&&!k.com?evRw("✍️ Última devolução",esc(assTxt(k.assDev))):"")+'</div>';
@@ -3058,7 +3058,7 @@ function srvCard(){var v=db.cfg.srv||{};return '<div class="c"><h3>🙂 Servidor
 +'<div><label>Porta</label><input id="svporta" type="number" min="1" max="65535" placeholder="Ex.: 8080" value="'+esc(v.porta||"")+'"></div>'
 +'<div><label>Chave / token do servidor</label><div class="er"><input id="svtoken" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Token de acesso" value="'+esc(secGetToken())+'"><button type="button" class="b s o" aria-label="Mostrar ou ocultar token" onclick="var i=document.getElementById(\'svtoken\');i.type=i.type==\'password\'?\'text\':\'password\'">👁</button></div><small class="lg">Fica só neste aparelho (administrador). Não sobe pra nuvem nem vai no backup.</small></div></div>'
 +'<button type="button" class="b" onclick="srvSave()">Salvar servidor</button> <button type="button" class="b o" onclick="srvTest()">Testar conexão</button>'
-+'<p class="lg" id="svres">'+(v.host?"Servidor cadastrado: "+esc(v.host)+(v.porta?":"+esc(v.porta):"")+".":"Nenhum servidor local cadastrado ainda.")+'</p></div>'+facialSyncCard("facres-cfg")}
++'<p class="lg" id="svres">'+(v.host?"Servidor cadastrado: "+esc(v.host)+(v.porta?":"+esc(v.porta):"")+".":"Nenhum servidor local cadastrado ainda.")+'</p><p class="lg">A sincronização com o facial é automática (ao salvar e a cada 30 segundos). O botão manual único fica em <b>Dispositivos</b>.</p></div>'}
 function srvSave(){if(!soAdmin())return;db.cfg.srv={host:$("svhost").value.trim(),porta:$("svporta").value.trim()};if(!secSetToken($("svtoken").value)&&$("svtoken").value)toast("⚠️ O token não coube neste aparelho e não foi guardado","wa");db.cfg.assCfg=assina();log("Configuração","Servidor local de reconhecimento salvo");save();toast("Servidor local salvo","ok");render()}
 function srvTest(){var h=$("svhost").value.trim(),p=$("svporta").value.trim()||"80",r=$("svres");if(!h){r.textContent="Informe o endereço do servidor local para testar.";return}r.textContent="Testando conexão com "+h+":"+p+" …";var ctl=("AbortController" in window)?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},6000);fetch("http://"+h+":"+p+"/",{mode:"no-cors",signal:ctl?ctl.signal:undefined}).then(function(){clearTimeout(tm);r.textContent="✅ Servidor respondeu em "+h+":"+p+" — conexão OK."}).catch(function(){clearTimeout(tm);r.textContent="❌ Não respondeu em "+h+":"+p+". Confira se o servidor local está ligado, na mesma rede, e o endereço/porta. (A página publicada em HTTPS pode bloquear a chamada para a rede local — nesse caso o teste final é feito pelo próprio servidor.)"})}
 
@@ -3176,9 +3176,9 @@ setTimeout(function(){if(facialSrv()&&secGetToken())facialRelogio(0)},30000);
 
 /* ===== Sincronizar cadastros+foto com o facial (via servidor local) ===== */
 var FACSYNC=0;
-function facialBtnHtml(col,id,rec){return '<div style="margin-top:10px"><button type="button" class="b s g" onclick="facialSyncPessoa(\''+col+'\',\''+id+'\')">🙂 Sincronizar com o facial</button>'
-+(rec&&rec.facialSyncEm?'<small class="lg" style="display:block;margin-top:4px">Última sincronização com o facial: '+fmt(rec.facialSyncEm)+'</small>':"")
-+'<p class="lg" id="facres-pessoa" style="margin:4px 0 0"></p></div>'}
+function facialBtnHtml(col,id,rec){return '<div style="margin-top:10px">'
++(rec&&rec.facialPendente?'<small class="lg" style="display:block">🟡 Sincronização com o facial pendente — o sistema tenta sozinho a cada 30 segundos.</small>':rec&&rec.facialSyncEm?'<small class="lg" style="display:block">Última sincronização com o facial: '+fmt(rec.facialSyncEm)+'</small>':'<small class="lg" style="display:block">🙂 Ao salvar, sincroniza com o facial automaticamente.</small>')
++'</div>'}
 function facialItem(col,x,tipo){var foto=x.foto&&fotoOk(x.foto)?x.foto:(x.fotoRemovida?"":fotoDe(x.nome,x.doc||x.cpf));
 return {col:col,id:x.id,ref:x,nome:x.nome,tipo:tipo,doc:x.doc||x.cpf||"",facialId:x.facialId||"",unidade:un(x.un),foto:foto||"",marcado:x.fotoFacial!==false,valAte:valAteDe(col,x),vencida:valVencidaRec(col,x)}}
 function facialPessoas(){var out=[],vistos={};
@@ -3191,7 +3191,7 @@ if(out.some(function(o){return dupSame(o.nome,o.doc,x.nome,x.doc)}))return;
 out.push(facialItem("vi",x,x.tipo||"Visitante"))});
 return out}
 function facialSrv(){var v=db.cfg.srv||{};return v.host?{host:v.host,porta:v.porta||"8765"}:null}
-function facialSyncUmRaw(p,devs){var v=facialSrv();if(!v)return Promise.reject(new Error("servidor local não cadastrado (Configuração → Servidor local de reconhecimento)"));
+function facialSyncUmRaw(p,devs,tent){var v=facialSrv();if(!v)return Promise.reject(new Error("servidor local não cadastrado (Configuração → Servidor local de reconhecimento)"));
 var ctl=("AbortController" in window)?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},60000);
 return fetch("http://"+v.host+":"+v.porta+"/cadastro",{method:"POST",headers:{"Content-Type":"application/json","X-Token":secGetToken()},
 body:JSON.stringify({id:p.col+"-"+p.id,facial_id:p.facialId||"",nome:p.nome,tipo:p.tipo,documento:p.doc,unidade:p.unidade,foto:p.foto,validade_ate:p.valAte||0,dispositivos:devs||facialEvDispositivos()}),signal:ctl?ctl.signal:undefined})
@@ -3201,12 +3201,13 @@ if(j.ok===false){var _t=(j.resultados&&j.resultados[0]&&j.resultados[0].tentativ
 return j})})
 .catch(function(e){clearTimeout(tm);
 if(e&&e.message&&!/fetch|abort|network/i.test(e.message))throw e;
+if(!tent)return new Promise(function(res){setTimeout(res,1500)}).then(function(){return facialSyncUmRaw(p,devs,1)});
 throw new Error("servidor local não respondeu em "+v.host+":"+v.porta+" — confira o programa aberto no computador da portaria, a mesma rede e o token")})}
 
 function facialSyncUm(p){var devs=facialEvDispositivos(),ok=devs.filter(function(d){return facCatOk(d,p.tipo)}),nao=devs.filter(function(d){return !facCatOk(d,p.tipo)});
 var remover=nao.length?facialRemoverUm(p,nao).catch(function(){return null}):Promise.resolve(null);
 return remover.then(function(){if(!ok.length)return{ok:true,mensagem:"🟡 "+p.nome+" ("+facCat(p.tipo)+") não liberado em nenhum facial — removido dos equipamentos."};return facialSyncUmRaw(p,ok)})}
-function facialRemoverUm(p,devs){var v=facialSrv();if(!v)return Promise.reject(new Error("servidor local não cadastrado (Configuração → Servidor local de reconhecimento) — remoção do facial não sincronizada"));
+function facialRemoverUm(p,devs,tent){var v=facialSrv();if(!v)return Promise.reject(new Error("servidor local não cadastrado (Configuração → Servidor local de reconhecimento) — remoção do facial não sincronizada"));
 var ctl=("AbortController" in window)?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},30000);
 return fetch("http://"+v.host+":"+v.porta+"/remover-facial",{method:"POST",headers:{"Content-Type":"application/json","X-Token":secGetToken()},
 body:JSON.stringify({id:p.col+"-"+p.id,nome:p.nome,tipo:p.tipo,documento:p.doc,facial_id:p.facialId||"",dispositivos:devs||facialEvDispositivos()}),signal:ctl?ctl.signal:undefined})
@@ -3216,6 +3217,7 @@ if(j.ok===false)throw new Error((j.mensagem||j.erro||"remoção do equipamento n
 return j})})
 .catch(function(e){clearTimeout(tm);
 if(e&&e.message&&!/fetch|abort|network/i.test(e.message))throw e;
+if(!tent)return new Promise(function(res){setTimeout(res,1500)}).then(function(){return facialRemoverUm(p,devs,1)});
 throw new Error("servidor local não respondeu em "+v.host+":"+v.porta+" — confira o programa aberto no computador da portaria, a mesma rede, o token e se o servidor.py está atualizado (v1.7.0); a remoção NÃO foi sincronizada")})}
 /* v1.20.0: salvou o cadastro, sincroniza sozinho — com foto marcada envia pro facial;
    foto removida ou desmarcado sai do facial. Sem travar a tela, resultado no aviso. */
@@ -3238,19 +3240,19 @@ var tipo=col=="mo"?L().m:col=="rcr"?(rec.tipo||"Visitante")+" recorrente":col=="
 if(rec.foto&&rec.fotoFacial!==false&&!valVencidaRec(col,rec)){if(rec.fotoRemovida){rec.fotoRemovida=0;save()}
 facialIdGarantir(col,rec);var p=facialItem(col,rec,tipo);
 toast("🙂 Enviando "+rec.nome+" pro facial…","wa");
-facialSyncUm(p).then(function(j){rec.facialSyncEm=Date.now();db.cfg.facialSyncEm=rec.facialSyncEm;save();
+facialSyncUm(p).then(function(j){rec.facialSyncEm=Date.now();rec.facialPendente=0;db.cfg.facialSyncEm=rec.facialSyncEm;save();
 log("Facial","Sincronizado ao salvar: "+rec.nome);
 toast((j&&j.mensagem)||("🟢 "+rec.nome+" sincronizado com o facial."),"ok")})
-.catch(function(e){log("Facial","Falha ao sincronizar ao salvar: "+rec.nome+" — "+e.message);
+.catch(function(e){rec.facialPendente=1;save();log("Facial","Falha ao sincronizar ao salvar: "+rec.nome+" — "+e.message);
 toast("🔴 "+rec.nome+" não sincronizou com o facial: "+e.message,"er")});return}
 if(novo){if(rec.foto&&rec.fotoFacial===false)toast("Foto de "+rec.nome+" salva sem enviar ao facial (opção desmarcada).","wa");return}
 if(!rec.foto)rec.fotoRemovida=1;
 var p=facialItem(col,rec,tipo);
 toast("🙂 Sincronizando remoção de "+rec.nome+" do facial…","wa");
-facialRemoverUm(p).then(function(j){rec.facialSyncEm=Date.now();rec.facialRemovidoEm=Date.now();save();
+facialRemoverUm(p).then(function(j){rec.facialSyncEm=Date.now();rec.facialRemovidoEm=Date.now();rec.facialPendente=0;save();
 log("Facial","Removido do facial: "+rec.nome);
 toast(j.mensagem||("🟢 "+rec.nome+" removido do facial — não será mais lido."),"ok")})
-.catch(function(e){log("Facial","Falha ao remover do facial: "+rec.nome+" — "+e.message);
+.catch(function(e){rec.facialPendente=1;save();log("Facial","Falha ao remover do facial: "+rec.nome+" — "+e.message);
 toast("🔴 "+e.message,"er")})}
 function facialSyncPessoa(col,id){facialCorrigirDb(db);var x=(db[col]||[]).filter(function(y){return y.id==id})[0];if(!x)return;
 var tipo=col=="mo"?L().m:col=="rcr"?(x.tipo||"Visitante")+" recorrente":col=="prea"?(x.tipo||"Visitante")+" pré-autorizado":(x.tipo||"Visitante");
@@ -3268,15 +3270,17 @@ var remover=todos.filter(function(p){return !p.marcado||!p.foto||p.vencida});
 enviar.forEach(function(p){if(!p.facialId||facialIdDup(p.facialId,p.col,p.id,{nome:p.nome,doc:p.doc,ref:p.col=="mo"?"mo:"+p.id:"cad:"+p.id})){p.facialId=facialIdGarantir(p.col,p.ref)}});var lista=enviar.map(function(p){p.acao="enviar";return p}).concat(remover.map(function(p){p.acao="remover";return p}));
 var semFoto=remover.length;
 if(!facialSrv()){if(r)r.innerHTML="🔴 Servidor local não cadastrado — salve o endereço em Configuração → Servidor local de reconhecimento primeiro.";return}
+if(!secGetToken()){if(r)r.innerHTML="🔴 Token do servidor não cadastrado neste aparelho — salve em Configuração → Servidor local de reconhecimento.";return}
+if(!temFacial()){if(r)r.innerHTML="🔴 Nenhum facial ativo cadastrado — cadastre o equipamento aqui em Dispositivos primeiro.";return}
 if(!lista.length){if(r)r.innerHTML="Nenhuma pessoa para sincronizar com o facial.";return}
-FACSYNC=1;var i=0,ok=0,erros=[],linhas=[];
-var passo=function(){if(i>=lista.length){FACSYNC=0;db.cfg.facialSyncEm=Date.now();save();
+FACSYNC=1;var btn=$("facsync-btn");if(btn){btn.disabled=true;btn.textContent="🙂 Sincronizando…"}var i=0,ok=0,erros=[],linhas=[];
+var passo=function(){if(i>=lista.length){FACSYNC=0;var b2=$("facsync-btn");if(b2){b2.disabled=false;b2.textContent="🙂 Sincronizar com o facial"}db.cfg.facialSyncEm=Date.now();save();
 log("Facial","Sincronização com o facial: "+ok+" ok, "+erros.length+" erro(s)");
 if(r)r.innerHTML="<b>Sincronização concluída: "+ok+" 🟢 · "+erros.length+" 🔴</b>"+(remover.length?"<br>🗑️ "+remover.length+" pessoa(s) sem foto/desmarcada(s)/validade vencida foram removidas do facial.":"")+"<br>"+linhas.join("<br>");
 toast("Facial: "+ok+" ok"+(erros.length?", "+erros.length+" erro(s)":""),erros.length?"wa":"ok");return}
 var p=lista[i];if(r)r.innerHTML="Sincronizando com o facial… "+(i+1)+" de "+lista.length+" — "+esc(p.nome)+"<br>"+linhas.join("<br>");
-(p.acao=="remover"?facialRemoverUm(p):facialSyncUm(p)).then(function(j){ok++;p.ref.facialSyncEm=Date.now();if(p.acao=="remover")p.ref.facialRemovidoEm=Date.now();linhas.push(j&&j.mensagem?esc(j.mensagem):("🟢 "+esc(p.nome)+" ("+esc(p.tipo)+")"+(p.acao=="remover"?" — removido do facial":"")))})
-.catch(function(e){erros.push(p.nome);linhas.push("🔴 "+esc(p.nome)+" ("+esc(p.tipo)+") — "+esc(e.message))})
+(p.acao=="remover"?facialRemoverUm(p):facialSyncUm(p)).then(function(j){ok++;p.ref.facialSyncEm=Date.now();p.ref.facialPendente=0;if(p.acao=="remover")p.ref.facialRemovidoEm=Date.now();linhas.push(j&&j.mensagem?esc(j.mensagem):("🟢 "+esc(p.nome)+" ("+esc(p.tipo)+")"+(p.acao=="remover"?" — removido do facial":"")))})
+.catch(function(e){p.ref.facialPendente=1;erros.push(p.nome);linhas.push("🔴 "+esc(p.nome)+" ("+esc(p.tipo)+") — "+esc(e.message))})
 .then(function(){i++;passo()})};
 passo()}
 /* v1.53.0: sincronização automática com o facial — a cada 30 segundos confere quem
@@ -3285,20 +3289,20 @@ passo()}
 var FACAUTO=0;
 function facialAutoSync(){try{
 if(FACAUTO||FACSYNC||!facialSrv()||!secGetToken()||!temFacial())return;
-var agora=Date.now(),lista=facialPessoas().filter(function(p){return p.marcado&&p.foto&&!p.vencida&&(!p.ref.facialSyncEm||agora-p.ref.facialSyncEm>86400000)});
+var agora=Date.now(),lista=facialPessoas().filter(function(p){return p.marcado&&p.foto&&!p.vencida&&(p.ref.facialPendente||!p.ref.facialSyncEm||agora-p.ref.facialSyncEm>86400000)}).map(function(p){p.acao="enviar";return p}).concat(facialPessoas().filter(function(p){return (!p.marcado||!p.foto||p.vencida)&&p.ref.facialSyncEm&&(!p.ref.facialRemovidoEm||p.ref.facialRemovidoEm<p.ref.facialSyncEm||p.ref.facialPendente)}).map(function(p){p.acao="remover";return p}));
 if(!lista.length)return;
 FACAUTO=1;var i=0;
 var passo=function(){if(i>=lista.length){FACAUTO=0;return}
 var p=lista[i];if(!p.facialId)p.facialId=facialIdGarantir(p.col,p.ref);
-facialSyncUm(p).then(function(){p.ref.facialSyncEm=Date.now();db.cfg.facialSyncEm=p.ref.facialSyncEm;save();log("Facial","Auto-sincronizado: "+p.nome)})
-.catch(function(e){log("Facial","Auto-sync falhou: "+p.nome+" — "+e.message)})
+(p.acao=="remover"?facialRemoverUm(p):facialSyncUm(p)).then(function(){p.ref.facialSyncEm=Date.now();if(p.acao=="remover")p.ref.facialRemovidoEm=Date.now();p.ref.facialPendente=0;db.cfg.facialSyncEm=p.ref.facialSyncEm;save();log("Facial","Auto-sincronizado: "+p.nome)})
+.catch(function(e){p.ref.facialPendente=1;save();log("Facial","Auto-sync falhou: "+p.nome+" — "+e.message)})
 .then(function(){i++;setTimeout(passo,800)})};
 passo()}catch(e){FACAUTO=0}}
 setInterval(facialAutoSync,30000);setTimeout(facialAutoSync,5000);
 function facialSyncCard(resId){var v=db.cfg.srv||{};
 return '<div class="c"><h3>🙂 Sincronizar com o facial</h3>'
-+'<p class="lg">Envia <b>cadastro + foto</b> de todas as pessoas marcadas "Enviar foto para o facial" ('+L().ms.toLowerCase()+', visitantes, prestadores, terceirizados, entregadores, recorrentes e pré-autorizações) para o <b>servidor local</b> da portaria e <b>remove do facial</b> quem estiver sem foto ou desmarcado (não será mais lido). A gravação/remoção dentro do equipamento (ex.: Intelbras) usa o ID no facial do perfil; se não confirmar, a tela mostra o motivo.</p>'
-+'<button type="button" class="b g" onclick="facialSyncGeral(\''+resId+'\')">🙂 Sincronizar com o facial</button>'
++'<p class="lg">Envia <b>cadastro + foto</b> de todas as pessoas marcadas "Enviar foto para o facial" ('+L().ms.toLowerCase()+', visitantes, prestadores, terceirizados, entregadores, recorrentes e pré-autorizações) para o <b>servidor local</b> da portaria e <b>remove do facial</b> quem estiver sem foto ou desmarcado (não será mais lido). A gravação/remoção dentro do equipamento (ex.: Intelbras) usa o ID no facial do perfil; se não confirmar, a tela mostra o motivo. No dia a dia nem precisa tocar aqui: ao salvar o cadastro sincroniza sozinho e a cada 30 segundos o sistema confere e reenvia quem estiver pendente.</p>'
++'<button type="button" id="facsync-btn" class="b g" onclick="facialSyncGeral(\''+resId+'\')">🙂 Sincronizar com o facial</button>'
 +(db.cfg.facialSyncEm?'<p class="lg">Última sincronização: '+fmt(db.cfg.facialSyncEm)+'</p>':"")
 +'<p class="lg" id="'+resId+'"></p></div>'}
 
