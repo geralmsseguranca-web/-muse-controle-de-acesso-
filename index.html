@@ -1209,7 +1209,7 @@ td.wr{white-space:normal!important}
 </div></div>
 <script>
 /* Versão do sistema: incrementar a cada entrega (correção +0.0.1, função nova +0.1.0) e informar a versão nova no resumo. */
-var APP_VERSAO="1.7.1";
+var APP_VERSAO="1.7.2";
 /* ===== Tema dia/noite: claro (dia) / escuro (noite) / automático (segue o celular).
    Preferência em chave própria (muse_tema_v1): não apaga nem altera dados, login ou turno do porteiro. ===== */
 function temaPref(){try{var p=localStorage.getItem("muse_tema_v1");return(p=="light"||p=="dark")?p:"auto"}catch(e){return"auto"}}
@@ -1272,7 +1272,7 @@ function perfilSwitcher(){var ps=usrPerfis();if(!AU.prof||ps.length<2)return "";
 return '<h4>Trocar de perfil</h4><div style="padding:0 14px"><div class="pfsw">'+ps.map(function(pf){var on=AU.prof.perfil==pf;return '<button type="button" class="'+(on?"on":"")+'" aria-pressed="'+on+'" onclick="trocarPerfil(\''+pf+'\')">'+perfilIcone(pf)+" "+usrPerfilTxt(pf)+(on?" ✓":"")+"</button>"}).join("")+'</div><small style="color:var(--mu)">Mesmo login, sem sair do sistema.</small></div>'}
 function usrNome(){return AU.prof?(AU.prof.nome||AU.prof.login||AU.prof.email||""):""}
 /* ===== Assinatura do usuário logado: quem fez cada registro/liberação ===== */
-function usrPerfilTxt(p){return p=="admin"?"Administrador":p=="porteiro"?"Porteiro":p=="morador"?"Morador":""}
+function usrPerfilTxt(p){return p=="admin"?"Administrador":p=="porteiro"?"Porteiro":p=="morador"?L().m:""}
 function nomeGenerico(no){var n=String(no||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();return /^(porteiro|portaria|admin|administrador|usuario|operador)(\s+(diurno|noturno|dia|noite|manha|tarde))?$/.test(n)||/(porteiro|portaria)\s+(diurno|noturno)/.test(n)}
 function turnoDeNome(no){var n=String(no||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");return /noturno|noite/.test(n)?"Noturno":/diurno|dia|manha/.test(n)?"Diurno":""}
 function usrTurno(u){u=u||AU.prof;if(!u)return "";return String(u.turno||"").trim()||turnoDeNome(u.nome)}
